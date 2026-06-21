@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JONY GIIO — Motion Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Configuração padrão do site. É reescrita ao "Exportar site". -->
+<script id="default-config" type="application/json">
+{
+  "brand": "JONY GIIO",
+  "tagline": "MOTION DESIGN",
+  "heroTitle": "Movimento que conta histórias",
+  "heroSubtitle": "Motion designer criando animações, aberturas, VFX e identidade visual em movimento.",
+  "whatsapp": "5500000000000",
+  "whatsappMsg": "Olá Jony! Vi seu portfólio e quero te contratar para um projeto.",
+  "email": "samueldev1997@gmail.com",
+  "adminPass": "jonygiio2026",
+  "about": "Sou Jony Giio, motion designer especializado em transformar ideias em movimento. Trabalho com animação 2D/3D, aberturas, motion graphics para redes sociais, VFX e branding animado. Cada projeto é pensado para prender o olhar nos primeiros segundos.",
+  "templates": [
+    { "title": "ANIMAÇÃO & MOTION GRAPHics", "text": "Aberturas, vinhetas, lower-thirds e animações de logo com acabamento profissional para vídeos e redes sociais." },
+    { "title": "VFX & COMPOSITING", "text": "Efeitos visuais, integração de elementos, correção de cor e composição para dar um visual cinematográfico ao seu material." },
+    { "title": "BRANDING EM MOVIMENTO", "text": "Identidade visual animada: transforme a marca em uma experiência viva, com transições e elementos gráficos exclusivos." }
+  ],
+  "videos": [
+    { "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "title": "Projeto Demo 1" },
+    { "url": "https://www.youtube.com/watch?v=ScMzIvxBSi4", "title": "Projeto Demo 2" }
+  ],
+  "videoAlbums": [],
+  "albums": [
+    { "name": "Projeto 1", "photos": [] }
+  ]
+}
+</script>
+
+<!-- Configuração da nuvem (Firebase + Cloudinary). Preenchida no painel "Nuvem". -->
+<script id="cloud-config" type="application/json">
+{ "firebase": null, "cloudinaryCloud": "", "cloudinaryPreset": "" }
+</script>
+
+<style>
+  :root{
+    --bg:#03060a;
+    --bg2:#060d16;
+    --neon:#00f0ff;
+    --neon2:#0affd9;
+    --neon-dim:rgba(0,240,255,.55);
+    --text:#dff7ff;
+    --muted:#7aa7b5;
+    --glass:rgba(8,20,30,.55);
+    --border:rgba(0,240,255,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Rajdhani',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  /* fundo futurista animado */
+  .bg-grid{
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(0,240,255,.12), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(10,255,217,.10), transparent 45%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+  }
+  .bg-grid::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px);
+    background-size:50px 50px;
+    mask-image:radial-gradient(circle at 50% 30%, #000 10%, transparent 80%);
+    animation:gridmove 20s linear infinite;
+  }
+  @keyframes gridmove{from{background-position:0 0}to{background-position:50px 50px}}
+  .scan{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,240,255,.02) 4px);}
+
+  h1,h2,h3,.brand{font-family:'Orbitron',sans-serif;letter-spacing:1px}
+  a{color:inherit;text-decoration:none}
+  .neon-text{color:var(--neon);text-shadow:0 0 10px var(--neon-dim),0 0 24px rgba(0,240,255,.35)}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 6vw;
+    background:rgba(3,6,10,.72);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .brand{font-size:1.5rem;font-weight:900;color:#fff}
+  .brand b{color:var(--neon);text-shadow:0 0 12px var(--neon-dim)}
+  .brand small{display:block;font-size:.6rem;letter-spacing:6px;color:var(--muted);font-family:'Rajdhani'}
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-links a{font-weight:600;font-size:.95rem;color:var(--muted);transition:.2s}
+  .nav-links a:hover{color:var(--neon);text-shadow:0 0 10px var(--neon-dim)}
+  .btn{
+    font-family:'Rajdhani';font-weight:700;cursor:pointer;
+    border:1px solid var(--neon);background:transparent;color:var(--neon);
+    padding:10px 22px;border-radius:6px;letter-spacing:1px;
+    transition:.2s;font-size:.9rem;text-transform:uppercase;
+  }
+  .btn:hover{background:var(--neon);color:#02141a;box-shadow:0 0 20px var(--neon-dim)}
+  .btn-solid{background:var(--neon);color:#02141a}
+  .btn-solid:hover{box-shadow:0 0 28px var(--neon-dim)}
+  .btn-sm{padding:7px 14px;font-size:.8rem}
+  .btn-ghost{border-color:var(--border);color:var(--muted)}
+  .btn-ghost:hover{border-color:var(--neon);background:transparent;color:var(--neon);box-shadow:none}
+  .btn-danger{border-color:#ff4d6d;color:#ff4d6d}
+  .btn-danger:hover{background:#ff4d6d;color:#fff;box-shadow:0 0 18px rgba(255,77,109,.5)}
+
+  section{padding:90px 6vw;max-width:1200px;margin:0 auto}
+  .label{color:var(--neon);font-weight:700;letter-spacing:4px;font-size:.85rem;margin-bottom:10px;text-transform:uppercase}
+  h2.title{font-size:2.2rem;margin-bottom:14px;color:#fff}
+  .sub{color:var(--muted);max-width:620px;font-size:1.05rem;line-height:1.6}
+
+  /* HERO */
+  .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:40px}
+  .hero .big{font-size:clamp(2.6rem,8vw,6rem);font-weight:900;line-height:1.02;color:#fff}
+  .hero .big span{color:var(--neon);text-shadow:0 0 24px var(--neon-dim)}
+  .hero .tag{font-family:'Orbitron';letter-spacing:10px;color:var(--neon);margin:10px 0 22px;font-size:clamp(.8rem,2vw,1.2rem)}
+  .hero p{max-width:560px;color:var(--muted);font-size:1.2rem;line-height:1.6;margin-bottom:30px}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .pulse-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);margin-right:8px;animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .status{color:var(--muted);font-size:.9rem;margin-bottom:26px;font-weight:600;letter-spacing:1px}
+
+  /* SERVIÇOS / templates */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:36px}
+  .card{
+    background:var(--glass);border:1px solid var(--border);border-radius:14px;
+    padding:28px;transition:.25s;position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--neon),transparent)}
+  .card:hover{transform:translateY(-6px);border-color:var(--neon);box-shadow:0 10px 40px rgba(0,240,255,.15)}
+  .card h3{font-size:1.1rem;color:var(--neon);margin-bottom:12px;text-transform:uppercase;font-size:1rem}
+  .card p{color:var(--muted);line-height:1.55}
+
+  /* VÍDEOS */
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;margin-top:36px}
+  .video-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.25s}
+  .video-card:hover{border-color:var(--neon);box-shadow:0 10px 40px rgba(0,240,255,.15)}
+  .video-wrap{position:relative;padding-top:56.25%;background:#000;cursor:pointer}
+  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-wrap .yt-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .video-wrap video.uploaded-video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+  .video-wrap .play-btn{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
+    background:rgba(0,240,255,.18);border:2px solid var(--neon);display:flex;align-items:center;justify-content:center;
+    color:var(--neon);font-size:1.5rem;box-shadow:0 0 24px var(--neon-dim);transition:.2s;backdrop-filter:blur(2px)}
+  .video-wrap:hover .play-btn{background:var(--neon);color:#02141a;transform:scale(1.08)}
+  .video-card .vtitle{padding:14px 18px;font-weight:600;font-family:'Orbitron';font-size:.9rem;letter-spacing:1px}
+
+  /* FOTOS */
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:36px}
+  .photo-grid img{width:100%;height:230px;object-fit:cover;border-radius:12px;border:1px solid var(--border);transition:.25s;cursor:pointer}
+  .photo-grid img:hover{border-color:var(--neon);box-shadow:0 8px 30px rgba(0,240,255,.2);transform:scale(1.02)}
+  .empty{color:var(--muted);font-style:italic;margin-top:20px}
+  /* álbuns */
+  .album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin-top:36px}
+  .album-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:.25s}
+  .album-card:hover{border-color:var(--neon);box-shadow:0 10px 40px rgba(0,240,255,.18);transform:translateY(-5px)}
+  .album-cover{position:relative;height:170px;background:#000}
+  .album-cover img{width:100%;height:100%;object-fit:cover}
+  .album-cover .album-empty{height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-style:italic}
+  .album-cover .album-badge{position:absolute;top:10px;right:10px;background:rgba(0,240,255,.85);color:#02141a;font-weight:700;font-size:.75rem;padding:3px 10px;border-radius:20px;font-family:'Orbitron'}
+  .album-meta{padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+  .album-name{font-family:'Orbitron';font-size:.95rem;color:#fff;letter-spacing:.5px}
+  .album-count{color:var(--muted);font-size:.85rem}
+
+  /* ABOUT */
+  .about-box{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:40px;margin-top:30px;line-height:1.8;font-size:1.15rem;color:var(--text)}
+
+  /* CONTATO */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+  .form-field{margin-bottom:18px}
+  .form-field label{display:block;color:var(--neon);font-weight:600;margin-bottom:7px;letter-spacing:1px;font-size:.9rem}
+  .form-field input,.form-field textarea{
+    width:100%;background:rgba(0,0,0,.4);border:1px solid var(--border);
+    border-radius:8px;padding:13px;color:var(--text);font-family:'Rajdhani';font-size:1rem;
+  }
+  .form-field input:focus,.form-field textarea:focus{outline:none;border-color:var(--neon);box-shadow:0 0 14px var(--neon-dim)}
+  .contact-side{display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .contact-side .ci{display:flex;align-items:center;gap:14px;color:var(--text);font-size:1.05rem}
+  .contact-side .ci b{color:var(--neon)}
+
+  footer{text-align:center;padding:40px;color:var(--muted);border-top:1px solid var(--border);font-size:.9rem}
+
+  /* MODAL (admin login + lightbox) */
+  .modal{position:fixed;inset:0;background:rgba(0,5,10,.85);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-box{background:var(--bg2);border:1px solid var(--neon);border-radius:16px;padding:36px;max-width:420px;width:100%;box-shadow:0 0 50px rgba(0,240,255,.25)}
+  .modal-box h3{color:var(--neon);margin-bottom:20px;text-align:center}
+  .lightbox-img{max-width:84vw;max-height:86vh;border-radius:12px;border:1px solid var(--neon);box-shadow:0 0 60px rgba(0,240,255,.4)}
+  .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:50%;
+    border:1px solid var(--neon);background:rgba(0,240,255,.12);color:var(--neon);font-size:2rem;line-height:1;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:210;backdrop-filter:blur(4px)}
+  .lb-nav:hover{background:var(--neon);color:#02141a;box-shadow:0 0 24px var(--neon-dim)}
+  .lb-prev{left:3vw}.lb-next{right:3vw}
+  .lb-close{position:fixed;top:24px;right:28px;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);
+    background:rgba(0,0,0,.4);color:var(--text);font-size:1.2rem;cursor:pointer;z-index:210;transition:.2s}
+  .lb-close:hover{border-color:#ff4d6d;color:#ff4d6d}
+  .lb-counter{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);color:var(--neon);
+    font-family:'Orbitron';letter-spacing:2px;font-size:.95rem;z-index:210;background:rgba(0,0,0,.45);padding:6px 16px;border-radius:20px;border:1px solid var(--border)}
+  @media(max-width:600px){.lb-nav{width:46px;height:46px;font-size:1.5rem}.lb-prev{left:8px}.lb-next{right:8px}.lightbox-img{max-width:94vw}}
+
+  /* ===== ADMIN PANEL ===== */
+  #admin{display:none}
+  #admin.open{display:block}
+  .admin-bar{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(2,8,12,.9);border-bottom:1px solid var(--neon);backdrop-filter:blur(12px)}
+  .admin-bar .brand small{color:var(--neon)}
+  .admin-wrap{max-width:1000px;margin:0 auto;padding:40px 6vw 90px}
+  .panel{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:26px;margin-bottom:26px}
+  .panel h3{color:var(--neon);margin-bottom:8px;font-size:1.1rem;text-transform:uppercase;letter-spacing:1px}
+  .panel .hint{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  .admin-field{margin-bottom:16px}
+  .admin-field label{display:block;color:var(--text);font-weight:600;margin-bottom:6px;font-size:.92rem}
+  .admin-field input,.admin-field textarea{
+    width:100%;background:rgba(0,0,0,.45);border:1px solid var(--border);border-radius:8px;
+    padding:11px;color:var(--text);font-family:'Rajdhani';font-size:1rem;
+  }
+  .admin-field input:focus,.admin-field textarea:focus{outline:none;border-color:var(--neon)}
+  .admin-field textarea{min-height:90px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .item-row{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px}
+  .item-row .grow{flex:1}
+  .item-thumb{width:70px;height:50px;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
+  .album-admin{border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:18px;background:rgba(0,0,0,.22)}
+  .album-admin-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .album-name-input{flex:1;background:rgba(0,0,0,.45);border:1px solid var(--neon);border-radius:8px;padding:11px;color:#fff;font-family:'Orbitron';font-size:1rem;letter-spacing:.5px}
+  .album-name-input:focus{outline:none;box-shadow:0 0 12px var(--neon-dim)}
+  .album-admin-photos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .album-admin-photos .mini{position:relative;width:84px;height:64px}
+  .album-admin-photos .mini img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
+  .album-admin-photos .mini button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:none;background:#ff4d6d;color:#fff;cursor:pointer;font-size:.8rem;line-height:1}
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--neon);color:#02141a;padding:14px 28px;border-radius:8px;font-weight:700;z-index:300;opacity:0;transition:.3s;box-shadow:0 0 30px var(--neon-dim);pointer-events:none}
+  .toast.show{opacity:1}
+  .save-fab{position:fixed;bottom:26px;right:26px;z-index:70}
+
+  @media(max-width:760px){
+    .contact-wrap{grid-template-columns:1fr}
+    .nav-links a:not(.btn){display:none}
+    section{padding:60px 6vw}
+    .row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="scan"></div>
+
+<!-- ===================== SITE PÚBLICO ===================== -->
+<div id="site">
+  <nav>
+    <div class="brand"><span id="navBrand">JONY <b>GIIO</b></span><small id="navTag">MOTION DESIGN</small></div>
+    <div class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato" class="btn btn-sm btn-solid">Contratar</a>
+      <button class="btn btn-sm btn-ghost" onclick="openLogin()" title="Acesso do administrador">🔒 Admin</button>
+    </div>
+  </nav>
+
+  <section class="hero" id="topo">
+    <div class="status"><span class="pulse-dot"></span>DISPONÍVEL PARA PROJETOS</div>
+    <div class="big" id="heroBig">Movimento que<br><span>conta histórias</span></div>
+    <div class="tag" id="heroTag">JONY GIIO · MOTION DESIGN</div>
+    <p id="heroSub">Motion designer criando animações, aberturas, VFX e identidade visual em movimento.</p>
+    <div class="hero-actions">
+      <a href="#trabalhos" class="btn btn-solid">Ver trabalhos</a>
+      <a href="#contato" class="btn">Entrar em contato</a>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="label">// O que eu faço</div>
+    <h2 class="title">Serviços</h2>
+    <p class="sub">Soluções completas em motion design para marcas, criadores e empresas.</p>
+    <div class="cards" id="templatesGrid"></div>
+  </section>
+
+  <section id="trabalhos">
+    <div class="label">// Portfólio em vídeo</div>
+    <h2 class="title">Trabalhos</h2>
+    <p class="sub">Seleção de projetos. Reproduza direto aqui.</p>
+    <div class="video-grid" id="videoGrid"></div>
+
+    <div id="videoFolders" style="margin-top:50px">
+      <h3 class="title" id="vfTitle" style="font-size:1.4rem">Pastas de vídeos</h3>
+      <p class="sub" id="vfSub">Clique numa pasta para ver os vídeos.</p>
+      <div id="vfBack" style="display:none;margin-top:20px">
+        <button class="btn btn-sm btn-ghost" onclick="closeVideoFolder()">← Voltar às pastas</button>
+      </div>
+      <div class="album-grid" id="videoFolderGrid"></div>
+      <div class="video-grid" id="videoFolderContent"></div>
+      <div class="empty" id="vfEmpty" style="display:none">Pastas de vídeo em breve.</div>
+    </div>
+  </section>
+
+  <section id="fotos">
+    <div class="label">// Galeria</div>
+    <h2 class="title" id="fotosTitle">Álbuns</h2>
+    <p class="sub" id="fotosSub">Projetos organizados em álbuns. Clique para ver as fotos.</p>
+    <div id="albumBack" style="display:none;margin-top:24px">
+      <button class="btn btn-sm btn-ghost" onclick="closeAlbumView()">← Voltar aos álbuns</button>
+    </div>
+    <div class="album-grid" id="albumGrid"></div>
+    <div class="photo-grid" id="photoGrid"></div>
+    <div class="empty" id="photoEmpty" style="display:none">Galeria em breve.</div>
+  </section>
+
+  <section id="sobre">
+    <div class="label">// Quem sou</div>
+    <h2 class="title">Sobre</h2>
+    <div class="about-box" id="aboutBox"></div>
+  </section>
+
+  <section id="contato">
+    <div class="label">// Vamos trabalhar juntos</div>
+    <h2 class="title">Me contrate</h2>
+    <p class="sub">Preencha e a mensagem vai direto para o meu WhatsApp.</p>
+    <div class="contact-wrap">
+      <div>
+        <div class="form-field"><label>Seu nome</label><input id="cName" placeholder="Como te chamo?"></div>
+        <div class="form-field"><label>Seu WhatsApp / telefone</label><input id="cPhone" placeholder="Ex: (11) 99999-8888" inputmode="tel"></div>
+        <div class="form-field"><label>Tipo de projeto</label><input id="cProj" placeholder="Ex: abertura de canal, VFX, vinheta..."></div>
+        <div class="form-field"><label>Mensagem</label><textarea id="cMsg" rows="4" placeholder="Conte sobre o projeto, prazo e referências."></textarea></div>
+        <button class="btn btn-solid" onclick="sendWhats()">Enviar pelo WhatsApp →</button>
+      </div>
+      <div class="contact-side">
+        <div class="ci"><b>WhatsApp:</b> <span id="waDisplay"></span></div>
+        <div class="ci"><b>E-mail:</b> <span id="emailDisplay"></span></div>
+        <div class="ci" style="color:var(--muted)">Resposta normalmente em poucas horas. Bora dar movimento à sua ideia?</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> JONY GIIO · Motion Design — Todos os direitos reservados.
+    <br><a href="#" onclick="openLogin();return false;" style="color:var(--muted);font-size:.8rem;opacity:.6">admin</a>
+  </footer>
+</div>
+
+<!-- ===================== PAINEL ADMIN ===================== -->
+<div id="admin">
+  <div class="admin-bar">
+    <div class="brand">PAINEL <b>ADMIN</b><small>JONY GIIO</small></div>
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-sm btn-ghost" onclick="exportSite()">⬇ Exportar site</button>
+      <button class="btn btn-sm btn-ghost" onclick="exitAdmin()">Ver site</button>
+      <button class="btn btn-sm btn-danger" onclick="logout()">Sair</button>
+    </div>
+  </div>
+  <div class="admin-wrap">
+
+    <div class="panel">
+      <h3>Identidade</h3>
+      <div class="hint">Nome da marca, subtítulo e textos do topo.</div>
+      <div class="row">
+        <div class="admin-field"><label>Nome / Marca</label><input id="aBrand"></div>
+        <div class="admin-field"><label>Subtítulo (tagline)</label><input id="aTag"></div>
+      </div>
+      <div class="admin-field"><label>Título do topo (use Enter para quebrar linha)</label><textarea id="aHeroTitle"></textarea></div>
+      <div class="admin-field"><label>Texto do topo</label><textarea id="aHeroSub"></textarea></div>
+    </div>
+
+    <div class="panel">
+      <h3>Contato</h3>
+      <div class="hint">Para onde as mensagens do site vão. Use só números, com país e DDD (ex: 5511999998888).</div>
+      <div class="row">
+        <div class="admin-field"><label>WhatsApp (somente números)</label><input id="aWhats" placeholder="5511999998888"></div>
+        <div class="admin-field"><label>E-mail</label><input id="aEmail"></div>
+      </div>
+      <div class="admin-field"><label>Mensagem padrão do WhatsApp</label><input id="aWhatsMsg"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Sobre mim</h3>
+      <div class="hint">Sua bio que aparece na seção "Sobre".</div>
+      <div class="admin-field"><textarea id="aAbout" style="min-height:130px"></textarea></div>
+    </div>
+
+    <div class="panel">
+      <h3>Serviços (3 templates)</h3>
+      <div class="hint">Edite os três blocos de serviço exibidos no site.</div>
+      <div id="adminTemplates"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Vídeos do YouTube</h3>
+      <div class="hint">Cole o link do YouTube e dê um título. O site gera o player automaticamente.</div>
+      <div id="adminVideos"></div>
+      <div class="row" style="margin-top:10px">
+        <div class="admin-field"><label>Link do YouTube</label><input id="newVidUrl" placeholder="https://youtu.be/..."></div>
+        <div class="admin-field"><label>Título</label><input id="newVidTitle" placeholder="Nome do projeto"></div>
+      </div>
+      <button class="btn btn-sm" onclick="addVideo()">+ Adicionar vídeo</button>
+    </div>
+
+    <div class="panel">
+      <h3>Pastas de vídeos exclusivos</h3>
+      <div class="hint">Crie uma pasta por projeto, escolha uma imagem de capa e adicione vários vídeos dentro (upload direto MP4/WEBM/MOV, ou cole o link de um vídeo). Tocam direto no site, sem YouTube.</div>
+      <div id="adminVideoFolders"></div>
+      <button class="btn btn-sm" onclick="addVideoFolder()">+ Nova pasta de vídeos</button>
+    </div>
+
+    <div class="panel">
+      <h3>Álbuns de fotos</h3>
+      <div class="hint">Crie um álbum para cada projeto, renomeie e adicione quantas fotos quiser em cada um.</div>
+      <div id="adminAlbums"></div>
+      <button class="btn btn-sm" onclick="addAlbum()">+ Novo álbum</button>
+    </div>
+
+    <div class="panel" style="border-color:var(--neon)">
+      <h3>☁ Nuvem (sincronização automática)</h3>
+      <div class="hint">Cole aqui as chaves do Firebase e do Cloudinary. Com isso, tudo que você editar aparece para quem tem o link, sem resubir o site. Status: <b id="cloudStatus" style="color:var(--muted)">não configurado</b></div>
+      <div class="admin-field"><label>Configuração do Firebase (cole o objeto firebaseConfig inteiro)</label><textarea id="aFbCfg" style="min-height:140px;font-family:monospace;font-size:.85rem" placeholder='{\n  "apiKey": "...",\n  "authDomain": "...",\n  "projectId": "...",\n  "appId": "..."\n}'></textarea></div>
+      <div class="row">
+        <div class="admin-field"><label>Cloudinary — Cloud name</label><input id="aCldName" placeholder="ex: jonygiio"></div>
+        <div class="admin-field"><label>Cloudinary — Upload preset (unsigned)</label><input id="aCldPreset" placeholder="ex: portfolio_unsigned"></div>
+      </div>
+      <div class="admin-field"><label>Seu e-mail de admin (do Firebase Auth)</label><input id="aAdminEmail" placeholder="seu@email.com"></div>
+      <button class="btn btn-sm btn-solid" onclick="saveCloud()">Conectar / Salvar nuvem</button>
+      <button class="btn btn-sm btn-ghost" onclick="testCloud()">Testar conexão</button>
+    </div>
+
+    <div class="panel">
+      <h3>Segurança</h3>
+      <div class="hint">Senha de acesso ao painel admin (modo local, sem nuvem). No modo nuvem, o login usa seu e-mail e senha do Firebase.</div>
+      <div class="admin-field"><label>Senha do admin (modo local)</label><input id="aPass" type="text"></div>
+    </div>
+
+  </div>
+  <button class="btn btn-solid save-fab" onclick="saveAll()">💾 Salvar alterações</button>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h3>🔒 Acesso Admin</h3>
+    <button class="btn btn-solid" id="googleBtn" style="display:none;width:100%;margin-bottom:8px" onclick="loginGoogle()">Entrar com Google</button>
+    <div id="pwSection">
+      <div class="form-field"><label>Senha</label><input type="password" id="passInput" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn btn-solid" style="width:100%" onclick="doLogin()">Entrar</button>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="closeLogin()">Cancelar</button>
+    <div id="loginErr" style="color:#ff4d6d;text-align:center;margin-top:12px;display:none;font-weight:600">Senha incorreta</div>
+  </div>
+</div>
+
+<!-- LIGHTBOX / GALERIA -->
+<div class="modal" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()" title="Fechar">✕</button>
+  <button class="lb-nav lb-prev" onclick="lbNav(-1)" title="Anterior">‹</button>
+  <img class="lightbox-img" id="lightboxImg" src="" onclick="event.stopPropagation()">
+  <button class="lb-nav lb-next" onclick="lbNav(1)" title="Próxima">›</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_KEY='jonygiio_cfg_v1';
+let cfg=loadConfig();
+
+function defaultConfig(){return JSON.parse(document.getElementById('default-config').textContent);}
+function loadConfig(){
+  let c;
+  try{const s=localStorage.getItem(LS_KEY);c=s?JSON.parse(s):defaultConfig();}catch(e){c=defaultConfig();}
+  // migração: versões antigas tinham "photos" solto; converte para um álbum
+  if(!Array.isArray(c.albums)){
+    c.albums=(Array.isArray(c.photos)&&c.photos.length)?[{name:'Trabalhos',photos:c.photos}]:[];
+  }
+  // migração de vídeos enviados soltos -> pasta de vídeos
+  if(!Array.isArray(c.videoAlbums)){
+    c.videoAlbums=(Array.isArray(c.uploads)&&c.uploads.length)?[{name:'Vídeos',cover:'',videos:c.uploads}]:[];
+  }
+  c.videoAlbums.forEach(f=>{if(!Array.isArray(f.videos))f.videos=[];if(f.cover===undefined)f.cover='';});
+  delete c.uploads;
+  delete c.photos;
+  return c;
+}
+
+/* --------- Armazenamento de vídeos (IndexedDB) --------- */
+let _mdb=null;
+function mediaDB(){return new Promise((res,rej)=>{
+  if(_mdb)return res(_mdb);
+  if(!('indexedDB'in window))return rej(new Error('no-idb'));
+  const r=indexedDB.open('jonygiio_media',1);
+  r.onupgradeneeded=()=>{r.result.createObjectStore('videos');};
+  r.onsuccess=()=>{_mdb=r.result;res(_mdb);};
+  r.onerror=()=>rej(r.error);
+});}
+function idbPut(id,blob){return mediaDB().then(db=>new Promise((res,rej)=>{const tx=db.transaction('videos','readwrite');tx.objectStore('videos').put(blob,id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);}));}
+function idbGet(id){return mediaDB().then(db=>new Promise((res,rej)=>{const rq=db.transaction('videos','readonly').objectStore('videos').get(id);rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);}));}
+function idbDel(id){return mediaDB().then(db=>new Promise((res)=>{const tx=db.transaction('videos','readwrite');tx.objectStore('videos').delete(id);tx.oncomplete=()=>res();tx.onerror=()=>res();}));}
+function blobToDataURL(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(blob);});}
+function persist(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify(cfg));return true;}
+  catch(e){
+    // Normalmente excesso de espaço por muitas fotos enviadas do computador (limite ~5MB).
+    alert('Não consegui salvar tudo no navegador (provavelmente muitas fotos pesadas enviadas do computador).\n\nDica: para muitas fotos, use "colar link da imagem" em vez de upload, ou clique em "Exportar site" para gerar o arquivo final com tudo embutido.\n\nAs alterações continuam visíveis nesta sessão e no arquivo exportado.');
+    return false;
+  }
+}
+// Salva + atualiza o site público imediatamente (sem sair do admin)
+function commit(){persist();renderSite();scheduleCloudSave();}
+
+/* ============== NUVEM (Firestore + Cloudinary) ============== */
+const CLOUD_KEY='jonygiio_cloud_v1';
+let cloudCfg=loadCloudConfig();
+let _fbApp=null,_fbDb=null,_fbAuth=null,_cloudAuthed=false,_cloudReady=false,_applyingRemote=false;
+function loadCloudConfig(){
+  let c=null;
+  try{const s=localStorage.getItem(CLOUD_KEY);if(s)c=JSON.parse(s);}catch(e){}
+  if(!c){try{c=JSON.parse(document.getElementById('cloud-config').textContent);}catch(e){c={};}}
+  c=c||{};c.firebase=c.firebase||null;c.cloudinaryCloud=c.cloudinaryCloud||'';c.cloudinaryPreset=c.cloudinaryPreset||'';c.adminEmail=c.adminEmail||'';
+  return c;
+}
+function isCloud(){return !!(cloudCfg.firebase&&cloudCfg.firebase.apiKey&&cloudCfg.firebase.projectId);}
+function cloudStatus(msg,color){const el=document.getElementById('cloudStatus');if(el){el.textContent=msg;el.style.color=color||'var(--muted)';}}
+
+// carrega o SDK do Firebase (compat) sob demanda
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('falha ao carregar '+src));document.head.appendChild(s);});}
+async function ensureFirebase(){
+  if(window.firebase&&window.firebase.firestore)return;
+  const base='https://www.gstatic.com/firebasejs/10.12.2/';
+  await loadScript(base+'firebase-app-compat.js');
+  await loadScript(base+'firebase-auth-compat.js');
+  await loadScript(base+'firebase-firestore-compat.js');
+}
+async function initCloud(){
+  if(!isCloud())return;
+  try{
+    await ensureFirebase();
+    if(!_fbApp){_fbApp=firebase.initializeApp(cloudCfg.firebase);_fbDb=firebase.firestore();_fbAuth=firebase.auth();}
+    _cloudReady=true;cloudStatus('conectado','var(--neon)');
+    // recupera o login após o método de redirecionamento
+    try{
+      const rr=await _fbAuth.getRedirectResult();
+      if(rr&&rr.user){_cloudAuthed=true;}
+      if(_cloudAuthed&&sessionStorage.getItem('jg_admin_redirect')){sessionStorage.removeItem('jg_admin_redirect');enterAdmin();}
+    }catch(_){}
+    // leitura em tempo real: todo visitante recebe as atualizações
+    _fbDb.collection('portfolio').doc('site').onSnapshot(doc=>{
+      if(doc.exists){
+        const data=doc.data();
+        if(data&&data.cfg){_applyingRemote=true;cfg=normalizeCfg(data.cfg);renderSite();if(document.getElementById('admin').classList.contains('open'))fillAdmin();_applyingRemote=false;}
+      }
+    },err=>{cloudStatus('erro de leitura: '+err.code,'#ff4d6d');});
+    // mantém sessão de admin
+    _fbAuth.onAuthStateChanged(u=>{_cloudAuthed=!!u;});
+  }catch(e){_cloudReady=false;cloudStatus('falha ao conectar: '+e.message,'#ff4d6d');}
+}
+function normalizeCfg(c){
+  c=JSON.parse(JSON.stringify(c||{}));
+  c.templates=c.templates||[];c.videos=c.videos||[];c.videoAlbums=c.videoAlbums||[];c.albums=c.albums||[];
+  c.videoAlbums.forEach(f=>{f.videos=f.videos||[];if(f.cover===undefined)f.cover='';});
+  return c;
+}
+// salva a config no Firestore (com debounce)
+let _cloudT=null;
+function scheduleCloudSave(){
+  if(!isCloud()||!_cloudReady||!_cloudAuthed||_applyingRemote)return;
+  clearTimeout(_cloudT);_cloudT=setTimeout(saveToCloud,800);
+}
+async function saveToCloud(){
+  if(!isCloud()||!_cloudReady||!_cloudAuthed)return;
+  try{
+    const out=JSON.parse(JSON.stringify(cfg));
+    await _fbDb.collection('portfolio').doc('site').set({cfg:out,updated:Date.now()});
+    cloudStatus('salvo na nuvem ✓','var(--neon)');
+  }catch(e){cloudStatus('erro ao salvar: '+(e.code||e.message),'#ff4d6d');
+    if(e.code==='permission-denied')toast('Sem permissão para salvar. Faça login com seu e-mail do Firebase.');
+  }
+}
+// upload de mídia para o Cloudinary -> retorna URL
+async function cloudUpload(file,kind){
+  if(!cloudCfg.cloudinaryCloud||!cloudCfg.cloudinaryPreset)throw new Error('Cloudinary não configurado');
+  const fd=new FormData();fd.append('file',file);fd.append('upload_preset',cloudCfg.cloudinaryPreset);
+  const res=await fetch('https://api.cloudinary.com/v1_1/'+cloudCfg.cloudinaryCloud+'/auto/upload',{method:'POST',body:fd});
+  if(!res.ok){const t=await res.text();throw new Error('Cloudinary: '+t.slice(0,120));}
+  const j=await res.json();return j.secure_url;
+}
+function saveCloud(){
+  let fb=null;const raw=document.getElementById('aFbCfg').value.trim();
+  if(raw){
+    try{fb=parseLooseJSON(raw);}catch(e){alert('Não consegui ler a configuração do Firebase. Cole o objeto firebaseConfig exatamente como aparece no Firebase (entre as chaves { }).');return;}
+  }
+  cloudCfg.firebase=fb;
+  cloudCfg.cloudinaryCloud=document.getElementById('aCldName').value.trim();
+  cloudCfg.cloudinaryPreset=document.getElementById('aCldPreset').value.trim();
+  cloudCfg.adminEmail=document.getElementById('aAdminEmail').value.trim();
+  try{localStorage.setItem(CLOUD_KEY,JSON.stringify(cloudCfg));}catch(e){}
+  _fbApp=null;_cloudReady=false;_cloudAuthed=false;
+  toast('Configuração da nuvem salva ✓');
+  if(isCloud()){
+    cloudStatus('conectando...','var(--muted)');initCloud();
+    alert('Nuvem configurada! Agora clique em "Sair" e entre de novo usando seu E-MAIL e senha do Firebase. A partir daí, tudo que você editar é salvo na nuvem e aparece para todos automaticamente.\n\nPor fim, clique uma última vez em "Exportar site" e suba esse index.html no Netlify (ele passa a ter as chaves da nuvem).');
+  }else{cloudStatus('não configurado','var(--muted)');}
+}
+async function testCloud(){
+  if(!isCloud()){alert('Preencha primeiro a configuração do Firebase.');return;}
+  cloudStatus('testando...','var(--muted)');
+  try{await ensureFirebase();if(!_fbApp){_fbApp=firebase.initializeApp(cloudCfg.firebase);_fbDb=firebase.firestore();_fbAuth=firebase.auth();}
+    await _fbDb.collection('portfolio').doc('site').get();
+    cloudStatus('leitura do Firestore OK ✓','var(--neon)');_cloudReady=true;
+    let extra=(cloudCfg.cloudinaryCloud&&cloudCfg.cloudinaryPreset)?' | Cloudinary configurado':' | Cloudinary faltando';
+    toast('Conexão OK ✓'+extra);
+  }catch(e){cloudStatus('falha: '+(e.code||e.message),'#ff4d6d');alert('Falha ao conectar no Firebase: '+(e.code||e.message)+'\n\nConfira as chaves e se o Firestore foi criado.');}
+}
+// aceita JSON com aspas simples / chaves sem aspas (como aparece no console do Firebase)
+function parseLooseJSON(s){
+  try{return JSON.parse(s);}catch(e){}
+  let t=s.replace(/^[^{]*({[\s\S]*})[^}]*$/,'$1');
+  t=t.replace(/([,{]\s*)([A-Za-z0-9_]+)\s*:/g,'$1"$2":').replace(/'/g,'"').replace(/,(\s*})/g,'$1');
+  return JSON.parse(t);
+}
+
+/* --------- YouTube embed --------- */
+function ytId(url){
+  if(!url)return null;
+  const m=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/);
+  if(m)return m[1];
+  const m2=url.match(/[?&]v=([\w-]{11})/);
+  return m2?m2[1]:null;
+}
+
+/* --------- Render público --------- */
+function renderSite(){
+  document.getElementById('navBrand').innerHTML=brandHTML(cfg.brand);
+  document.getElementById('navTag').textContent=cfg.tagline;
+  document.getElementById('heroBig').innerHTML=(cfg.heroTitle||'').split('\n').map((l,i)=>i===0?escapeHtml(l):'<span>'+escapeHtml(l)+'</span>').join('<br>');
+  document.getElementById('heroTag').textContent=cfg.brand+' · '+cfg.tagline;
+  document.getElementById('heroSub').textContent=cfg.heroSubtitle;
+  document.getElementById('aboutBox').textContent=cfg.about;
+  document.getElementById('waDisplay').textContent=formatWa(cfg.whatsapp);
+  document.getElementById('emailDisplay').textContent=cfg.email;
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // templates
+  document.getElementById('templatesGrid').innerHTML=(cfg.templates||[]).map(t=>
+    `<div class="card"><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.text)}</p></div>`).join('');
+
+  // vídeos do YouTube
+  const vg=document.getElementById('videoGrid');
+  const vids=(cfg.videos||[]).filter(v=>ytId(v.url));
+  const ytHtml=vids.map(v=>{
+    const id=ytId(v.url);
+    return `<div class="video-card"><div class="video-wrap" onclick="playVideo(this,'${id}')">`+
+      `<img class="yt-thumb" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeAttr(v.title||'Projeto')}" `+
+      `onerror="this.src='https://i.ytimg.com/vi/${id}/mqdefault.jpg'">`+
+      `<div class="play-btn">▶</div></div>`+
+      `<div class="vtitle">${escapeHtml(v.title||'Projeto')}</div></div>`;
+  }).join('');
+  vg.innerHTML=ytHtml||'<div class="empty">Vídeos do YouTube em breve.</div>';
+
+  // pastas de vídeos
+  renderVideoFolders();
+
+  // álbuns / fotos
+  renderGallery();
+}
+
+/* --------- Pastas de vídeos --------- */
+let currentVideoFolder=null;
+function renderVideoFolders(){
+  const folders=cfg.videoAlbums||[];
+  const fg=document.getElementById('videoFolderGrid');
+  const fc=document.getElementById('videoFolderContent');
+  const back=document.getElementById('vfBack');
+  if(currentVideoFolder===null || !folders[currentVideoFolder]){
+    currentVideoFolder=null;
+    back.style.display='none';
+    document.getElementById('vfTitle').textContent='Pastas de vídeos';
+    document.getElementById('vfSub').textContent='Clique numa pasta para ver os vídeos.';
+    fc.innerHTML='';
+    document.getElementById('vfEmpty').style.display=folders.length?'none':'block';
+    fg.innerHTML=folders.map((f,i)=>{
+      const n=(f.videos||[]).length;
+      const cover=f.cover?`<img src="${f.cover}" alt="${escapeAttr(f.name)}">`:'<div class="album-empty">🎬 sem capa</div>';
+      return `<div class="album-card" onclick="openVideoFolder(${i})">
+        <div class="album-cover">${cover}<span class="album-badge">${n} ▶</span></div>
+        <div class="album-meta"><span class="album-name">${escapeHtml(f.name)}</span><span class="album-count">${n} vídeo(s)</span></div>
+      </div>`;}).join('');
+  }else{
+    const f=folders[currentVideoFolder];const vids=f.videos||[];
+    back.style.display='block';
+    fg.innerHTML='';
+    document.getElementById('vfEmpty').style.display='none';
+    document.getElementById('vfTitle').textContent=f.name;
+    document.getElementById('vfSub').textContent=vids.length+' vídeo(s) nesta pasta.';
+    fc.innerHTML=vids.length?vids.map(v=>
+      `<div class="video-card"><div class="video-wrap">`+
+      `<video id="vfv_${v.id}" class="uploaded-video" controls preload="metadata" playsinline></video></div>`+
+      `<div class="vtitle">${escapeHtml(v.name||'Vídeo')}</div></div>`).join('')
+      :'<div class="empty">Nenhum vídeo nesta pasta ainda.</div>';
+    loadVideoSources(f.videos||[]);
+  }
+}
+function openVideoFolder(i){currentVideoFolder=i;renderVideoFolders();const el=document.getElementById('trabalhos');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth'});}
+function closeVideoFolder(){currentVideoFolder=null;renderVideoFolders();const el=document.getElementById('trabalhos');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth'});}
+// Carrega o src dos vídeos (do arquivo exportado: data/url; ou do IndexedDB)
+function loadVideoSources(vids){
+  (vids||[]).forEach(v=>{
+    const el=document.getElementById('vfv_'+v.id);
+    if(!el||el.dataset.loaded)return;
+    if(v.url){el.src=v.url;el.dataset.loaded='1';return;}
+    if(v.data){el.src=v.data;el.dataset.loaded='1';return;}
+    idbGet(v.id).then(blob=>{if(blob){el.src=URL.createObjectURL(blob);el.dataset.loaded='1';}}).catch(()=>{});
+  });
+}
+
+/* --------- Galeria de álbuns --------- */
+let currentAlbum=null;
+function renderGallery(){
+  const albums=cfg.albums||[];
+  const ag=document.getElementById('albumGrid');
+  const pg=document.getElementById('photoGrid');
+  const back=document.getElementById('albumBack');
+  if(currentAlbum===null || !albums[currentAlbum]){
+    currentAlbum=null;
+    back.style.display='none';
+    document.getElementById('fotosTitle').textContent='Álbuns';
+    document.getElementById('fotosSub').textContent='Projetos organizados em álbuns. Clique para ver as fotos.';
+    pg.innerHTML='';
+    const real=albums.filter(a=>a&&a.name!==undefined);
+    document.getElementById('photoEmpty').style.display=real.length?'none':'block';
+    ag.innerHTML=real.map((al,i)=>{
+      const ph=al.photos||[];const cover=ph[0];
+      return `<div class="album-card" onclick="openAlbumView(${albums.indexOf(al)})">
+        <div class="album-cover">${cover?`<img src="${cover}" alt="${escapeAttr(al.name)}">`:'<div class="album-empty">sem fotos</div>'}<span class="album-badge">${ph.length}</span></div>
+        <div class="album-meta"><span class="album-name">${escapeHtml(al.name)}</span><span class="album-count">${ph.length} foto(s)</span></div>
+      </div>`;}).join('');
+  }else{
+    const al=albums[currentAlbum];const ph=al.photos||[];
+    back.style.display='block';
+    ag.innerHTML='';
+    document.getElementById('fotosTitle').textContent=al.name;
+    document.getElementById('fotosSub').textContent=ph.length+' foto(s) neste álbum.';
+    document.getElementById('photoEmpty').style.display=ph.length?'none':'block';
+    pg.innerHTML=ph.map((src,i)=>`<img src="${src}" onclick="openLightbox(${i})" alt="foto ${i+1}">`).join('');
+  }
+}
+function scrollToFotos(){const el=document.getElementById('fotos');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth'});}
+function openAlbumView(i){currentAlbum=i;renderGallery();scrollToFotos();}
+function closeAlbumView(){currentAlbum=null;renderGallery();scrollToFotos();}
+function brandHTML(name){
+  const parts=(name||'').trim().split(' ');
+  if(parts.length>=2){const last=parts.pop();return escapeHtml(parts.join(' '))+' <b>'+escapeHtml(last)+'</b>';}
+  return '<b>'+escapeHtml(name)+'</b>';
+}
+function formatWa(n){if(!n)return'(adicione no admin)';return '+'+n;}
+function escapeHtml(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* --------- Contato WhatsApp --------- */
+function sendWhats(){
+  if(!cfg.whatsapp||cfg.whatsapp.replace(/\D/g,'').length<8){alert('O WhatsApp ainda não foi configurado no painel admin.');return;}
+  const name=document.getElementById('cName').value.trim();
+  const phone=document.getElementById('cPhone').value.trim();
+  const proj=document.getElementById('cProj').value.trim();
+  const msg=document.getElementById('cMsg').value.trim();
+  let text=cfg.whatsappMsg||'Olá! Vi seu portfólio.';
+  if(name)text+=`\n\nNome: ${name}`;
+  if(phone)text+=`\nMeu contato: ${phone}`;
+  if(proj)text+=`\nProjeto: ${proj}`;
+  if(msg)text+=`\nMensagem: ${msg}`;
+  window.open(`https://wa.me/${cfg.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(text)}`,'_blank');
+}
+let lbIndex=0;
+function lbPhotos(){const a=cfg.albums||[];return (currentAlbum!=null&&a[currentAlbum])?(a[currentAlbum].photos||[]):[];}
+function openLightbox(i){lbIndex=i;showLb();document.getElementById('lightbox').classList.add('open');}
+function showLb(){
+  const ph=lbPhotos();if(!ph.length){closeLightbox();return;}
+  lbIndex=((lbIndex%ph.length)+ph.length)%ph.length; // circular
+  document.getElementById('lightboxImg').src=ph[lbIndex];
+  document.getElementById('lbCounter').textContent=(lbIndex+1)+' / '+ph.length;
+}
+function lbNav(d){lbIndex+=d;showLb();}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='ArrowRight')lbNav(1);
+  else if(e.key==='ArrowLeft')lbNav(-1);
+  else if(e.key==='Escape')closeLightbox();
+});
+function playVideo(wrap,id){
+  if(!id)return;
+  let src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
+  // o parâmetro origin ajuda a evitar o "Erro 153" em sites hospedados (https)
+  if(location.protocol==='https:'||location.protocol==='http:'){src+='&origin='+encodeURIComponent(location.origin);}
+  wrap.innerHTML='<iframe src="'+src+'" '+
+    'referrerpolicy="strict-origin-when-cross-origin" '+
+    'allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" '+
+    'allowfullscreen></iframe>';
+  wrap.onclick=null;
+}
+
+/* --------- Login admin --------- */
+function openLogin(){
+  const cloud=isCloud();
+  // no modo nuvem, login é com 1 clique no Google; no modo local, é senha
+  document.getElementById('googleBtn').style.display=cloud?'block':'none';
+  document.getElementById('pwSection').style.display=cloud?'none':'block';
+  document.getElementById('loginErr').style.display='none';
+  document.getElementById('loginModal').classList.add('open');
+  if(!cloud)document.getElementById('passInput').focus();
+}
+function closeLogin(){document.getElementById('loginModal').classList.remove('open');document.getElementById('loginErr').style.display='none';document.getElementById('passInput').value='';}
+function loginError(msg){const el=document.getElementById('loginErr');el.textContent=msg||'Senha incorreta';el.style.display='block';}
+async function loginGoogle(){
+  if(location.protocol==='file:'){
+    loginError('Abra o site pelo ENDEREÇO publicado (https://...netlify.app), não pelo arquivo do computador.');
+    return;
+  }
+  try{
+    await ensureFirebase();
+    if(!_fbApp){_fbApp=firebase.initializeApp(cloudCfg.firebase);_fbDb=firebase.firestore();_fbAuth=firebase.auth();}
+    const provider=new firebase.auth.GoogleAuthProvider();
+    try{
+      await _fbAuth.signInWithPopup(provider);
+      _cloudAuthed=true;closeLogin();if(!_cloudReady)await initCloud();enterAdmin();
+    }catch(e){
+      // método alternativo (redirecionamento) quando o popup não é suportado/é bloqueado
+      if(['auth/operation-not-supported-in-this-environment','auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code)){
+        try{sessionStorage.setItem('jg_admin_redirect','1');}catch(_){}
+        await _fbAuth.signInWithRedirect(provider);
+      }else{throw e;}
+    }
+  }catch(e){loginError('Falha no login Google: '+(e.code||e.message));}
+}
+function doLogin(){
+  const pass=document.getElementById('passInput').value;
+  if(pass===cfg.adminPass){closeLogin();enterAdmin();}
+  else{loginError('Senha incorreta');}
+}
+function logout(){exitAdmin();}
+function enterAdmin(){document.getElementById('site').style.display='none';document.getElementById('admin').classList.add('open');fillAdmin();window.scrollTo(0,0);}
+function exitAdmin(){document.getElementById('admin').classList.remove('open');document.getElementById('site').style.display='block';renderSite();window.scrollTo(0,0);}
+
+/* --------- Preencher admin --------- */
+function fillAdmin(){
+  v('aBrand',cfg.brand);v('aTag',cfg.tagline);
+  v('aHeroTitle',cfg.heroTitle);v('aHeroSub',cfg.heroSubtitle);
+  v('aWhats',cfg.whatsapp);v('aEmail',cfg.email);v('aWhatsMsg',cfg.whatsappMsg);
+  v('aAbout',cfg.about);v('aPass',cfg.adminPass);
+  // nuvem
+  v('aFbCfg',cloudCfg.firebase?JSON.stringify(cloudCfg.firebase,null,2):'');
+  v('aCldName',cloudCfg.cloudinaryCloud);v('aCldPreset',cloudCfg.cloudinaryPreset);v('aAdminEmail',cloudCfg.adminEmail);
+  if(isCloud())cloudStatus(_cloudReady?'conectado':'configurado (conectando...)',_cloudReady?'var(--neon)':'var(--muted)');
+  else cloudStatus('não configurado','var(--muted)');
+  renderAdminTemplates();renderAdminVideos();renderAdminVideoFolders();renderAdminAlbums();
+}
+function v(id,val){document.getElementById(id).value=val||'';}
+
+function renderAdminTemplates(){
+  document.getElementById('adminTemplates').innerHTML=(cfg.templates||[]).map((t,i)=>`
+    <div class="item-row"><div class="grow">
+      <div class="admin-field"><label>Título ${i+1}</label><input value="${escapeAttr(t.title)}" oninput="cfg.templates[${i}].title=this.value;commit()"></div>
+      <div class="admin-field"><label>Descrição ${i+1}</label><textarea oninput="cfg.templates[${i}].text=this.value;commit()">${escapeHtml(t.text)}</textarea></div>
+    </div></div>`).join('');
+}
+function renderAdminVideos(){
+  document.getElementById('adminVideos').innerHTML=(cfg.videos||[]).map((vd,i)=>{
+    const id=ytId(vd.url);
+    const thumb=id?`<img class="item-thumb" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="">`
+                  :`<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;color:#ff4d6d;font-size:.7rem;text-align:center">link inválido</div>`;
+    return `<div class="item-row" style="align-items:center">
+      ${thumb}
+      <div class="grow">
+        <div class="admin-field"><label>Título</label><input value="${escapeAttr(vd.title)}" oninput="cfg.videos[${i}].title=this.value;commit()"></div>
+        <div class="admin-field"><label>Link YouTube</label><input value="${escapeAttr(vd.url)}" oninput="cfg.videos[${i}].url=this.value;commit()" onchange="renderAdminVideos()"></div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="cfg.videos.splice(${i},1);renderAdminVideos();commit()">✕</button>
+    </div>`;}).join('')||'<div class="hint">Nenhum vídeo ainda.</div>';
+}
+function renderAdminAlbums(){
+  cfg.albums=cfg.albums||[];
+  document.getElementById('adminAlbums').innerHTML=cfg.albums.map((al,ai)=>{
+    const ph=al.photos||[];
+    const minis=ph.map((p,pi)=>`<div class="mini"><img src="${p}"><button title="Remover" onclick="delAlbumPhoto(${ai},${pi})">✕</button></div>`).join('')||'<div class="hint">Sem fotos ainda.</div>';
+    return `<div class="album-admin">
+      <div class="album-admin-head">
+        <input class="album-name-input" value="${escapeAttr(al.name)}" oninput="cfg.albums[${ai}].name=this.value;commit()" placeholder="Nome do álbum">
+        <button class="btn btn-sm btn-danger" onclick="delAlbum(${ai})">Excluir álbum</button>
+      </div>
+      <div class="album-admin-photos">${minis}</div>
+      <div class="row">
+        <div class="admin-field"><label>Enviar fotos do computador</label><input type="file" accept="image/*" multiple onchange="uploadToAlbum(${ai},this)"></div>
+        <div class="admin-field"><label>Ou colar link da imagem</label>
+          <input placeholder="https://..." onkeydown="if(event.key==='Enter'){addAlbumPhotoUrl(${ai},this);}">
+          <button class="btn btn-sm" style="margin-top:8px" onclick="addAlbumPhotoUrl(${ai},this.previousElementSibling)">+ Adicionar link</button>
+        </div>
+      </div>
+    </div>`;}).join('')||'<div class="hint">Nenhum álbum ainda. Clique em "Novo álbum".</div>';
+}
+function addAlbum(){cfg.albums=cfg.albums||[];cfg.albums.push({name:'Novo álbum '+(cfg.albums.length+1),photos:[]});renderAdminAlbums();commit();toast('Álbum criado ✓');}
+function delAlbum(i){if(!confirm('Excluir este álbum e todas as suas fotos?'))return;cfg.albums.splice(i,1);renderAdminAlbums();commit();toast('Álbum excluído');}
+function delAlbumPhoto(ai,pi){cfg.albums[ai].photos.splice(pi,1);renderAdminAlbums();commit();}
+function addAlbumPhotoUrl(ai,input){const u=input.value.trim();if(!u)return;cfg.albums[ai].photos=cfg.albums[ai].photos||[];cfg.albums[ai].photos.push(u);input.value='';renderAdminAlbums();commit();toast('Foto adicionada ✓');}
+async function uploadToAlbum(ai,input){
+  const files=[...input.files];if(!files.length)return;
+  toast((isCloud()?'Enviando para a nuvem ':'Processando ')+files.length+' foto(s)...');
+  for(const f of files){
+    let val;
+    if(isCloud()){try{val=await cloudUpload(f,'image');}catch(e){alert('Falha no upload da foto para o Cloudinary: '+e.message);continue;}}
+    else{val=await compressImage(f);}
+    cfg.albums[ai].photos=cfg.albums[ai].photos||[];cfg.albums[ai].photos.push(val);
+  }
+  renderAdminAlbums();commit();toast(files.length+' foto(s) adicionada(s) ✓');input.value='';
+}
+function escapeAttr(s){return escapeHtml(s);}
+
+function addVideo(){
+  const url=document.getElementById('newVidUrl').value.trim();
+  const title=document.getElementById('newVidTitle').value.trim()||'Projeto';
+  if(!url)return;
+  if(!ytId(url)){alert('Não reconheci esse link do YouTube. Cole o link completo do vídeo.');return;}
+  cfg.videos=cfg.videos||[];cfg.videos.push({url,title});
+  document.getElementById('newVidUrl').value='';document.getElementById('newVidTitle').value='';
+  renderAdminVideos();commit();toast('Vídeo adicionado ✓');
+}
+
+/* --------- Pastas de vídeos (admin) --------- */
+function renderAdminVideoFolders(){
+  cfg.videoAlbums=cfg.videoAlbums||[];
+  document.getElementById('adminVideoFolders').innerHTML=cfg.videoAlbums.map((f,fi)=>{
+    const vids=f.videos||[];
+    const list=vids.map((v,vi)=>`
+      <div class="item-row" style="align-items:center">
+        <div class="item-thumb" style="display:flex;align-items:center;justify-content:center;color:var(--neon);font-size:1.3rem">🎬</div>
+        <div class="grow"><div class="admin-field"><label>Título do vídeo</label><input value="${escapeAttr(v.name)}" oninput="cfg.videoAlbums[${fi}].videos[${vi}].name=this.value;commit()"></div></div>
+        <button class="btn btn-sm btn-danger" onclick="delFolderVideo(${fi},${vi})">✕</button>
+      </div>`).join('')||'<div class="hint">Nenhum vídeo nesta pasta.</div>';
+    const coverThumb=f.cover?`<img class="item-thumb" src="${f.cover}" style="width:90px;height:60px">`:'<div class="item-thumb" style="width:90px;height:60px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.7rem">sem capa</div>';
+    return `<div class="album-admin">
+      <div class="album-admin-head">
+        <input class="album-name-input" value="${escapeAttr(f.name)}" oninput="cfg.videoAlbums[${fi}].name=this.value;commit()" placeholder="Nome da pasta">
+        <button class="btn btn-sm btn-danger" onclick="delVideoFolder(${fi})">Excluir pasta</button>
+      </div>
+      <div class="row">
+        <div class="admin-field"><label>Imagem de capa</label>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">${coverThumb}
+            <input type="file" accept="image/*" onchange="setFolderCover(${fi},this)" style="flex:1">
+          </div>
+          <input placeholder="Ou colar link de imagem" onkeydown="if(event.key==='Enter'){setFolderCoverUrl(${fi},this);}">
+          <button class="btn btn-sm" style="margin-top:6px" onclick="setFolderCoverUrl(${fi},this.previousElementSibling)">Definir capa por link</button>
+        </div>
+        <div class="admin-field"><label>Adicionar vídeo (arquivo)</label>
+          <input type="file" accept="video/*" multiple onchange="addFolderVideoFile(${fi},this)">
+          <label style="margin-top:10px">Ou colar link de vídeo (.mp4)</label>
+          <input placeholder="https://.../video.mp4" onkeydown="if(event.key==='Enter'){addFolderVideoUrl(${fi},this);}">
+          <button class="btn btn-sm" style="margin-top:6px" onclick="addFolderVideoUrl(${fi},this.previousElementSibling)">+ Adicionar por link</button>
+        </div>
+      </div>
+      <div style="margin-top:8px">${list}</div>
+    </div>`;}).join('')||'<div class="hint">Nenhuma pasta ainda. Clique em "Nova pasta de vídeos".</div>';
+}
+function addVideoFolder(){cfg.videoAlbums=cfg.videoAlbums||[];cfg.videoAlbums.push({name:'Nova pasta '+(cfg.videoAlbums.length+1),cover:'',videos:[]});renderAdminVideoFolders();commit();toast('Pasta criada ✓');}
+function delVideoFolder(fi){
+  if(!confirm('Excluir esta pasta e todos os vídeos dela?'))return;
+  const fld=cfg.videoAlbums[fi];if(fld){(fld.videos||[]).forEach(v=>{if(!v.url&&!v.data){idbDel(v.id).catch(()=>{});}});}
+  cfg.videoAlbums.splice(fi,1);renderAdminVideoFolders();commit();toast('Pasta excluída');
+}
+async function setFolderCover(fi,input){
+  const f=input.files[0];if(!f)return;toast('Processando capa...');
+  try{cfg.videoAlbums[fi].cover=isCloud()?await cloudUpload(f,'image'):await compressImage(f);}
+  catch(e){alert('Falha ao enviar a capa: '+e.message);}
+  input.value='';renderAdminVideoFolders();commit();toast('Capa definida ✓');
+}
+function setFolderCoverUrl(fi,input){const u=input.value.trim();if(!u)return;cfg.videoAlbums[fi].cover=u;input.value='';renderAdminVideoFolders();commit();toast('Capa definida ✓');}
+async function addFolderVideoFile(fi,input){
+  const files=[...input.files];if(!files.length)return;
+  toast((isCloud()?'Enviando para a nuvem ':'Enviando ')+files.length+' vídeo(s)...');
+  for(const f of files){
+    const id='vid_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+    const item={id,name:f.name.replace(/\.[^.]+$/,'')};
+    if(isCloud()){
+      try{item.url=await cloudUpload(f,'video');}catch(e){alert('Falha no upload do vídeo para o Cloudinary: '+e.message);continue;}
+    }else{
+      let stored=false;
+      try{await idbPut(id,f);stored=true;}catch(e){}
+      if(!stored){try{item.data=await blobToDataURL(f);}catch(e){}}
+    }
+    cfg.videoAlbums[fi].videos=cfg.videoAlbums[fi].videos||[];cfg.videoAlbums[fi].videos.push(item);
+  }
+  input.value='';renderAdminVideoFolders();commit();toast('Vídeo(s) enviado(s) ✓');
+}
+function addFolderVideoUrl(fi,input){
+  const u=input.value.trim();if(!u)return;
+  const id='vid_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+  const name=(u.split('/').pop()||'Vídeo').replace(/\.[^.]+$/,'');
+  cfg.videoAlbums[fi].videos=cfg.videoAlbums[fi].videos||[];cfg.videoAlbums[fi].videos.push({id,name,url:u});
+  input.value='';renderAdminVideoFolders();commit();toast('Vídeo adicionado ✓');
+}
+async function delFolderVideo(fi,vi){
+  const v=cfg.videoAlbums[fi].videos[vi];if(!v)return;
+  if(!v.url&&!v.data){try{await idbDel(v.id);}catch(e){}}
+  cfg.videoAlbums[fi].videos.splice(vi,1);renderAdminVideoFolders();commit();toast('Vídeo removido');
+}
+// Comprime/redimensiona a foto antes de salvar (para caber muitas fotos no navegador)
+function compressImage(file){
+  return new Promise(res=>{
+    const r=new FileReader();
+    r.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        const MAX=1600;let w=img.width,h=img.height;
+        if(w>MAX||h>MAX){const s=Math.min(MAX/w,MAX/h);w=Math.round(w*s);h=Math.round(h*s);}
+        try{
+          const c=document.createElement('canvas');c.width=w;c.height=h;
+          c.getContext('2d').drawImage(img,0,0,w,h);
+          res(c.toDataURL('image/jpeg',0.82));
+        }catch(err){res(ev.target.result);}
+      };
+      img.onerror=()=>res(ev.target.result);
+      img.src=ev.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+/* --------- Salvar --------- */
+function saveAll(){
+  // adiciona automaticamente qualquer vídeo que ficou digitado mas não foi adicionado
+  if(document.getElementById('newVidUrl').value.trim())addVideo();
+  cfg.brand=val('aBrand');cfg.tagline=val('aTag');
+  cfg.heroTitle=val('aHeroTitle');cfg.heroSubtitle=val('aHeroSub');
+  cfg.whatsapp=val('aWhats').replace(/\D/g,'');cfg.email=val('aEmail');cfg.whatsappMsg=val('aWhatsMsg');
+  cfg.about=val('aAbout');
+  const np=val('aPass').trim();if(np)cfg.adminPass=np;
+  persist();renderSite();
+  if(isCloud()&&_cloudReady&&_cloudAuthed){saveToCloud();toast('Tudo salvo e enviado para a nuvem ✓');}
+  else toast('Tudo salvo ✓ — abra "Ver site" para conferir');
+}
+function val(id){return document.getElementById(id).value;}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+/* --------- Exportar site para hospedagem --------- */
+async function exportSite(){
+  saveAll();
+  toast('Preparando arquivo (incluindo vídeos)...');
+  // cópia da config com os vídeos enviados embutidos como dados (para o site publicado)
+  const out=JSON.parse(JSON.stringify(cfg));
+  for(const f of (out.videoAlbums||[])){
+    for(const v of (f.videos||[])){
+      if(!v.url && !v.data){try{const blob=await idbGet(v.id);if(blob)v.data=await blobToDataURL(blob);}catch(e){}}
+    }
+  }
+  // se a nuvem estiver configurada, não embute mídia pesada (a nuvem já entrega tudo)
+  if(isCloud()){for(const f of (out.videoAlbums||[])){for(const v of (f.videos||[])){if(v.data)delete v.data;}}}
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelector('#default-config').textContent='\n'+JSON.stringify(out)+'\n';
+  // embute as chaves da nuvem para o site publicado sincronizar sozinho
+  clone.querySelector('#cloud-config').textContent='\n'+JSON.stringify({firebase:cloudCfg.firebase,cloudinaryCloud:cloudCfg.cloudinaryCloud,cloudinaryPreset:cloudCfg.cloudinaryPreset})+'\n';
+  const html='<!DOCTYPE html>\n<html lang="pt-BR">\n'+clone.innerHTML+'\n</html>';
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast(isCloud()?'index.html baixado ✓ (com sincronização na nuvem)':'Arquivo index.html baixado ✓');
+}
+
+/* --------- Init --------- */
+renderSite();
+initCloud();
+</script>
+</body>
+</html>
